@@ -12,6 +12,38 @@ st.set_page_config(
     layout="centered"
 )
 
+
+# =================================
+# PASSWORD PROTECTION
+# =================================
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+
+    st.title("🔐 AI Email Generator Login")
+    st.write("Please enter the app password to continue.")
+
+    with st.form("login_form"):
+        entered_password = st.text_input(
+            "App Password",
+            type="password"
+        )
+
+        login_button = st.form_submit_button("Login")
+
+    if login_button:
+        correct_password = st.secrets["APP_PASSWORD"]
+
+        if entered_password == correct_password:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("Incorrect password. Please try again.")
+
+    st.stop()
+
 st.title("📧 Priya's Email Generator")
 st.write("Generate professional emails using AI.")
 
